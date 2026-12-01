@@ -1,0 +1,14 @@
+{
+  "note": "Offline demo timeline (unix seconds), mirroring what LongproofRegistry records on-chain.",
+  "qdayAt": 2048418000,
+  "enrolled": {
+    "0x7beade93f6704ec2a1cfd7c98cfd609c3d716db8249a4b94bed8c352db45ec34": {
+      "enrolledAt": 1796126400,
+      "quoteHash": "0xc63f2e3737b8a230fa797bbc07324f7f39cc379fec0cef80aa0e6fe521667663",
+      "measurement": "0x84501c308969d606c9d0e3703904c652195f8ab0092188dcdcfccf7e4f7e6b8f"
+    }
+  },
+  "anchored": {
+    "0x99fafb9a351952b4489899185689a73f18ab410b8380f6570f30ba468e43de7a": 1796130000
+  }
+}

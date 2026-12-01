@@ -1,0 +1,14 @@
+{
+  "name": "@longproof/agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@longproof/core": "*",
+    "@phala/dstack-sdk": "^0.6.0"
+  }
+}

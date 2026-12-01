@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+data/
+.env
+contracts/.env
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+app/.env
+*.log
+
+# Generate locally with npm run demo:qday.
+/app/public/demo/leaked-ecdsa-key.json

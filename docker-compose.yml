@@ -1,0 +1,13 @@
+# Phala Cloud (dstack) deployment. Push the image first, then paste this into
+# the Phala Cloud dashboard (or `phala cvms create -c docker-compose.yml`).
+services:
+  agent:
+    image: ${LONGPROOF_IMAGE:-ghcr.io/kkoci/longproof-agent:latest}
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TEE_MODE=dstack
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - /var/run/dstack.sock:/var/run/dstack.sock

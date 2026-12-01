@@ -1,0 +1,29 @@
+{
+  "name": "longproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Post-quantum-durable attestation receipts for TEE AI agents, anchored on QoreChain.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "agent",
+    "app"
+  ],
+  "scripts": {
+    "test": "npm -w @longproof/core test && cd contracts && forge test -vv",
+    "test:core": "npm -w @longproof/core test",
+    "vectors": "tsx core/scripts/vectors.ts",
+    "demo:qday": "tsx scripts/qday-demo.ts",
+    "agent": "tsx agent/src/server.ts",
+    "app": "npm -w @longproof/app run dev",
+    "chain": "tsx scripts/chain.ts"
+  },
+  "devDependencies": {
+    "@qorechain/evm": "^0.14.0",
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "viem": "~2.53.1"
+  }
+}
