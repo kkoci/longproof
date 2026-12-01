@@ -33,3 +33,4 @@ Nearly all code, tests, docs and the video script. Templates and libraries are c
 - Stopped after step 0. GitHub publication, testnet precompile verification and deployment remain pending.
 - 2026-12-01, step 1. Confirmed GitHub CLI is authenticated as kkoci. The email verification endpoint returned HTTP 404 because the current credentials lack the user scope. Used the account ID and login from GitHub to set the repository-local noreply commit identity for Khrystian Koci.
 - Added the generated demo ECDSA private-key fixture to .gitignore and documented running npm run demo:qday before app startup so a fresh clone can regenerate the matching fixtures locally.
+- Initialized Git on main, checked the staged files for credentials, and created and pushed the public kkoci/longproof repository. The QoreChain Build GitHub App installation is the owner handoff.
