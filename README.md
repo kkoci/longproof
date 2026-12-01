@@ -7,11 +7,13 @@ Built for [#BuildBeforeQDay](https://build.qorechain.io) · Category: **Quantum 
 | | |
 |---|---|
 | Registry (QoreChain testnet, EVM 9800) | `0xB8143014e4E0ce82C2ed0996572669cf791Aa469` |
-| Q-Day drill registry (Q-Day declaration pending) | `0x032Cb56395b79623ed80A45AC51053cF24f7C561` |
+| Q-Day drill registry (Q-Day declared 2026-12-01 13:07:10 UTC) | `0x032Cb56395b79623ed80A45AC51053cF24f7C561` |
 | Deployer / steward | `qor1vsfzz7ln494kk67jpmat2kfqt8pyxmg27zk8n7` · `0x6412217Bf3a96B6b6BD20EFAb5592059c2436d0A` |
 | Hybrid-signed native tx (EVM window open) | `EFDD2239BA1071E957024E833E421C79752AB6F1C63BDBD09EE42B209BF7F7AF` |
-| Agent (Phala Cloud, Intel TDX) | `TODO_AGENT_URL` |
+| Agent used in the testnet drill | `http://localhost:8080` in simulated TEE mode |
 | Demo video | `TODO_VIDEO_URL` |
+
+The claims agent ran locally with simulated TEE quotes. Enrolment, receipt anchoring and Q-Day ran on QoreChain testnet. See the [drill log](docs/DRILL_LOG.md) and the [main](docs/evidence/main) and [drill](docs/evidence/drill) evidence.
 
 ## The problem
 
