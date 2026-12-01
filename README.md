@@ -78,7 +78,6 @@ npm run agent                 # claims agent on :8080 (TEE_MODE=auto: real TDX o
 curl -X POST localhost:8080/claims -H 'content-type: application/json' \
   -d '{"claimId":"CLM-1042","policyId":"POL-77","category":"travel","amount":"75.00","description":"Delayed flight"}'
 
-npm run demo:qday              # generate the local demo fixtures
 npm run app                   # verifier at http://localhost:5173, QoreX via RainbowKit
 ```
 

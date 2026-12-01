@@ -9,6 +9,3 @@ contracts/cache/
 contracts/broadcast/
 app/.env
 *.log
-
-# Generate locally with npm run demo:qday.
-/app/public/demo/leaked-ecdsa-key.json

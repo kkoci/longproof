@@ -141,9 +141,11 @@ export function App() {
   const [verdicts, setVerdicts] = useState<{ classical?: Verdict; longproof?: Verdict; error?: string }>({});
 
   useEffect(() => {
-    const names = ["enrolment", "receipt", "forged-receipt", "fake-enrolment", "fake-receipt", "timeline", "leaked-ecdsa-key"];
-    Promise.all(names.map((n) => getJson(`/demo/${n}.json`)))
-      .then((xs) => setDemo(Object.fromEntries(names.map((n, i) => [n, xs[i]]))))
+    const names = ["enrolment", "receipt", "forged-receipt", "fake-enrolment", "fake-receipt", "timeline"];
+    const required = Promise.all(names.map(async (name) => [name, await getJson(`/demo/${name}.json`)]));
+    const optionalKey = getJson("/demo/leaked-ecdsa-key.json").catch(() => undefined);
+    Promise.all([required, optionalKey])
+      .then(([entries, key]) => setDemo({ ...Object.fromEntries(entries), "leaked-ecdsa-key": key }))
       .catch(() => setDemo({}));
   }, []);
 
