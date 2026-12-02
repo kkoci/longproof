@@ -9,13 +9,13 @@ Built for [#BuildBeforeQDay](https://build.qorechain.io) · Category: **Quantum 
 | | |
 |---|---|
 | Registry (QoreChain testnet, EVM 9800) | `0xB8143014e4E0ce82C2ed0996572669cf791Aa469` |
-| Q-Day drill registry (Q-Day declared 2026-12-01 13:07:10 UTC) | `0x032Cb56395b79623ed80A45AC51053cF24f7C561` |
+| Q-Day drill registry (Q-Day declared 2026-12-02 18:00:40 UTC) | `0xcA2337456B6C79e32D42F08e409Aa826c9a56551` |
 | Deployer / steward | `qor1vsfzz7ln494kk67jpmat2kfqt8pyxmg27zk8n7` · `0x6412217Bf3a96B6b6BD20EFAb5592059c2436d0A` |
 | Hybrid-signed native tx (EVM window open) | `EFDD2239BA1071E957024E833E421C79752AB6F1C63BDBD09EE42B209BF7F7AF` |
-| Agent used in the testnet drill | `http://localhost:8080` in simulated TEE mode |
+| Live agent | [Real Intel TDX on Phala dstack-0.6.5](https://81e3d792484394ae0b3ebdcf2b5ca0138ecfe00b-8080.dstack-pha1-prod9.phala.network/health) |
 | Demo video | `TODO_VIDEO_URL` |
 
-The claims agent ran locally with simulated TEE quotes. Enrolment, receipt anchoring and Q-Day ran on QoreChain testnet. See the [drill log](docs/DRILL_LOG.md) and the [main](docs/evidence/main) and [drill](docs/evidence/drill) evidence.
+The live claims agent issued Intel TDX quotes on Phala. Enrolment, receipt anchoring and Q-Day ran on QoreChain testnet. See the [TDX drill log](docs/DRILL_LOG_TDX.md), [main and drill evidence](docs/evidence/tdx), and [transaction hashes](docs/evidence/tdx/transactions.json).
 
 ## The problem
 
@@ -110,7 +110,7 @@ npm run chain -- verify out/receipt-1.json out/enrolment.json [--qday]
 - **Q-Day is declared by a steward**, whose only power is closing enrolment. A real deployment would use a fixed cutoff or governance. Writing to the EVM lane on QoreChain needs an EVM window opened by a hybrid-signed native message, so even the steward's ECDSA key cannot act alone.
 - **TEE compromise** (side channels, a malicious host on bad TCB) is out of scope. It is a TEE problem, not a Q-Day one.
 - **Anchoring transactions** ride the EVM lane, but a receipt's validity never depends on who sent the transaction, only on `pqcVerify`.
-- `TEE_MODE=sim` produces clearly marked simulated quotes (version `0xffff`), rejected unless the verifier policy allows simulation.
+- The live testnet drill used Intel TDX quotes from Phala dstack-0.6.5. The offline demo uses clearly marked simulated quotes (version `0xffff`), which require a verifier policy that allows simulation.
 
 ## Layout
 

@@ -1,0 +1,21 @@
+{
+  "chainId": 9800,
+  "deployment": "0x8587fb12db31b9099e353309c44ca9e7e7d3803168c580e622e0f1be2fe6eeeb",
+  "main": {
+    "window": "6E5C8984EDA9FFCFC3DD11743B2FF5D1F7F5096AADFF35336E9859EE86CF5AD2",
+    "enrolment": "0x7ba59470c933dfa402b631a6d9ff6eb6482272b6c4194a63640fd587897157f7",
+    "anchors": [
+      "0xb35f80b031d66beae32142e66a5e3cfbd18d4ac228bcae499b40a0c18f5bf82a",
+      "0xc09089b54d6bebf92f649d46ac12ef67037e5fbb1766397d96457e6971b9b95b"
+    ]
+  },
+  "drill": {
+    "window": "4526B26DB459E45A952527827DC765A58E06B9802F7F2399BF1D9455E7DBD2A9",
+    "enrolment": "0x82f778881b32aa34a4647ef8f097f0fa33da0ab7603ebd7daa63ef43b4fd7322",
+    "qday": "0xc05edca0888ea4bb17c6b6e01873546a4b0102e7fdfe2cbc20390aaf19d6a4c2",
+    "anchors": [
+      "0xc6e853b239425483fa09cb6be89031eaa8a259eaff51cae998938bee08b28dde",
+      "0x31c0d2b942813a8100d1a4dbbdc0d2e1f10f5291aa5ca3f1cd66deed567aab07"
+    ]
+  }
+}
