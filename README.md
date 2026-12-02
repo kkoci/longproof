@@ -12,7 +12,8 @@ Built for [#BuildBeforeQDay](https://build.qorechain.io) · Category: **Quantum 
 | Q-Day drill registry (Q-Day declared 2026-12-02 18:00:40 UTC) | `0xcA2337456B6C79e32D42F08e409Aa826c9a56551` |
 | Deployer / steward | `qor1vsfzz7ln494kk67jpmat2kfqt8pyxmg27zk8n7` · `0x6412217Bf3a96B6b6BD20EFAb5592059c2436d0A` |
 | Hybrid-signed native tx (EVM window open) | `EFDD2239BA1071E957024E833E421C79752AB6F1C63BDBD09EE42B209BF7F7AF` |
-| Live agent | [Real Intel TDX on Phala dstack-0.6.5](https://81e3d792484394ae0b3ebdcf2b5ca0138ecfe00b-8080.dstack-pha1-prod9.phala.network/health) |
+| Agent (real Intel TDX on Phala dstack-0.6.5) | Stopped after the drill; evidence in [docs/evidence/tdx](docs/evidence/tdx) |
+| Verifier app | [Open the Longproof verifier](https://kkoci.github.io/longproof/?scenario=genuine) |
 | Demo video | `TODO_VIDEO_URL` |
 
 The live claims agent issued Intel TDX quotes on Phala. Enrolment, receipt anchoring and Q-Day ran on QoreChain testnet. See the [TDX drill log](docs/DRILL_LOG_TDX.md), [main and drill evidence](docs/evidence/tdx), and [transaction hashes](docs/evidence/tdx/transactions.json).

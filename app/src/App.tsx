@@ -91,7 +91,8 @@ function AnchorButton({ receipt, enrolment }: { receipt: Receipt; enrolment: Enr
   const win = useQuery({
     queryKey: ["evm-window", address],
     queryFn: () => evmWindowStatus({ rest: "/lcd-testnet", address: address! }),
-    enabled: !!address,
+    enabled: import.meta.env.DEV && !!REGISTRY && !!address,
+    retry: false,
     refetchInterval: 15_000,
   });
   if (!REGISTRY) return null;
@@ -100,9 +101,11 @@ function AnchorButton({ receipt, enrolment }: { receipt: Receipt; enrolment: Enr
   const hex = (b: Uint8Array) => toHex(b);
   return (
     <div style={{ marginTop: 10 }}>
-      <div style={{ ...css.muted, fontSize: 13 }}>
-        EVM window: {win.data?.found ? `${win.data.live ? "live" : "not usable"}, ${win.data.remainingTxs.toString()} tx left` : "none (open one with QoreX or `npm run window open`)"}
-      </div>
+      {win.isSuccess && (
+        <div style={{ ...css.muted, fontSize: 13 }}>
+          EVM window: {win.data?.found ? `${win.data.live ? "live" : "not usable"}, ${win.data.remainingTxs.toString()} tx left` : "none (open one with QoreX or `npm run window open`)"}
+        </div>
+      )}
       <button
         style={{ ...css.btn, marginTop: 8 }}
         disabled={write.isPending}
@@ -137,13 +140,14 @@ export function App() {
   const [receipt, setReceipt] = useState<Receipt>();
   const [enrolment, setEnrolment] = useState<Enrolment>();
   const [paste, setPaste] = useState({ receipt: "", enrolment: "" });
-  const [useChain, setUseChain] = useState(!!REGISTRY);
+  const [useChain, setUseChain] = useState(false);
   const [verdicts, setVerdicts] = useState<{ classical?: Verdict; longproof?: Verdict; error?: string }>({});
 
   useEffect(() => {
     const names = ["enrolment", "receipt", "forged-receipt", "fake-enrolment", "fake-receipt", "timeline"];
-    const required = Promise.all(names.map(async (name) => [name, await getJson(`/demo/${name}.json`)]));
-    const optionalKey = getJson("/demo/leaked-ecdsa-key.json").catch(() => undefined);
+    const demoDir = `${import.meta.env.BASE_URL}demo/`;
+    const required = Promise.all(names.map(async (name) => [name, await getJson(`${demoDir}${name}.json`)]));
+    const optionalKey = getJson(`${demoDir}leaked-ecdsa-key.json`).catch(() => undefined);
     Promise.all([required, optionalKey])
       .then(([entries, key]) => setDemo({ ...Object.fromEntries(entries), "leaked-ecdsa-key": key }))
       .catch(() => setDemo({}));

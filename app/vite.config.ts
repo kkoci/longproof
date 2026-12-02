@@ -14,8 +14,8 @@ const proxy = {
   "/lcd-mainnet": rest("https://api.qore.host"),
 };
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "serve" && !isPreview ? "/" : "/longproof/",
   plugins: [react()],
   server: { port: 5173, proxy, fs: { allow: [".."] } },
-  preview: { proxy },
-});
+}));
