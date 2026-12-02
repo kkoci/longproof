@@ -1,5 +1,7 @@
 # Longproof
 
+[![Built on QoreChain](https://build.qorechain.io/badge/longproof.svg)](https://build.qorechain.io/p/longproof)
+
 **AI agent receipts that survive Q-Day.** Post-quantum-durable attestation receipts for AI agents running in TEEs, enrolled and anchored on QoreChain, with every acceptance checked by QoreChain's `pqcVerify` precompile.
 
 Built for [#BuildBeforeQDay](https://build.qorechain.io) · Category: **Quantum Pass** · Apache-2.0
