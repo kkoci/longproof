@@ -14,7 +14,7 @@ Built for [#BuildBeforeQDay](https://build.qorechain.io) · Category: **Quantum 
 | Hybrid-signed native tx (EVM window open) | `EFDD2239BA1071E957024E833E421C79752AB6F1C63BDBD09EE42B209BF7F7AF` |
 | Agent (real Intel TDX on Phala dstack-0.6.5) | Stopped after the drill; evidence in [docs/evidence/tdx](docs/evidence/tdx); redeploy with [docs/PHALA_DEPLOY.md](docs/PHALA_DEPLOY.md) |
 | Verifier app | [Open the Longproof verifier](https://kkoci.github.io/longproof/?scenario=genuine) |
-| Demo video | `[TODO_VIDEO_URL](https://youtu.be/yCVjTwASjYA)` |
+| Demo video | `(https://youtu.be/yCVjTwASjYA)` |
 
 The live claims agent issued Intel TDX quotes on Phala. Enrolment, receipt anchoring and Q-Day ran on QoreChain testnet. See the [TDX drill log](docs/DRILL_LOG_TDX.md), [main and drill evidence](docs/evidence/tdx), and [transaction hashes](docs/evidence/tdx/transactions.json).
 
